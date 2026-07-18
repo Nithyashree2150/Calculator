@@ -1,0 +1,187 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    overflow:hidden;
+}
+
+/* Background */
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    animation:float 8s ease-in-out infinite alternate;
+}
+
+.c1{
+    width:250px;
+    height:250px;
+    background:#3b82f6;
+    opacity:.2;
+    top:8%;
+    left:8%;
+}
+
+.c2{
+    width:300px;
+    height:300px;
+    background:#8b5cf6;
+    opacity:.2;
+    bottom:8%;
+    right:8%;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(30px) rotate(20deg);
+    }
+}
+
+/* Calculator */
+
+.calculator{
+    position:relative;
+    z-index:10;
+    width:360px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(30,41,59,.75);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 40px rgba(0,0,0,.45);
+}
+
+/* Display */
+
+.display{
+    margin-bottom:20px;
+}
+
+.display input{
+    width:100%;
+    height:80px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    padding:15px;
+    background:#111827;
+    color:#f8fafc;
+    text-align:right;
+    font-size:34px;
+    font-weight:600;
+    box-shadow:inset 0 4px 10px rgba(0,0,0,.4);
+}
+
+/* Buttons Grid */
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+/* Default Buttons */
+
+button{
+    height:70px;
+    border:none;
+    border-radius:16px;
+    background:#334155;
+    color:#f8fafc;
+    font-size:22px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .25s ease;
+    box-shadow:0 6px 12px rgba(0,0,0,.25);
+}
+
+button:hover{
+    background:#475569;
+    transform:translateY(-3px);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* Operator Buttons */
+
+.operator{
+    background:#2563eb;
+}
+
+.operator:hover{
+    background:#1d4ed8;
+}
+
+/* Equal Button */
+
+.equal{
+    grid-column:span 2;
+    background:#16a34a;
+}
+
+.equal:hover{
+    background:#15803d;
+}
+
+/* Clear Button */
+
+.clear{
+    background:#dc2626;
+}
+
+.clear:hover{
+    background:#b91c1c;
+}
+
+/* Delete Button */
+
+.delete{
+    background:#7c3aed;
+}
+
+.delete:hover{
+    background:#6d28d9;
+}
+
+/* Responsive */
+
+@media(max-width:450px){
+
+    .calculator{
+        width:95%;
+        padding:20px;
+    }
+
+    button{
+        height:60px;
+        font-size:20px;
+    }
+
+    .display input{
+        height:70px;
+        font-size:28px;
+    }
+
+}
